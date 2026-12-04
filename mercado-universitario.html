@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercado Universitario</title>
+<style>
+/* ============================================================
+   1. ESTILOS BASE  (colores, tipografía, layout responsive)
+   ============================================================ */
+:root{
+  --rojo:#e11d48; --rojo-osc:#be123c;
+  --fondo:#f6f7fb; --tarjeta:#ffffff; --texto:#1f2430; --suave:#6b7280;
+  --linea:#e5e7eb; --ok:#059669; --warn:#d97706;
+  --sombra:0 4px 18px rgba(16,24,40,.07);
+  --radio:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.45}
+h1,h2,h3{margin:.2em 0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ============================================================
+   2. NAV
+   ============================================================ */
+header.nav{background:var(--tarjeta);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.1rem;color:var(--rojo);cursor:pointer;white-space:nowrap}
+.logo span{color:var(--texto)}
+.nav-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nav-links button{background:none;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--suave);font-weight:600}
+.nav-links button:hover{background:var(--fondo);color:var(--texto)}
+.nav-links button.activo{background:#ffe4e9;color:var(--rojo)}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.burger{display:none;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#ffe4e9;display:grid;place-items:center;font-size:1rem;overflow:hidden}
+
+/* ============================================================
+   3. BOTONES, CHIPS, FORMULARIOS
+   ============================================================ */
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--rojo);color:#fff;transition:.15s}
+.btn:hover{background:var(--rojo-osc)}
+.btn.sec{background:var(--fondo);color:var(--texto);border:1px solid var(--linea)}
+.btn.sec:hover{background:#eceef4}
+.btn.ok{background:var(--ok)} .btn.ok:hover{background:#047857}
+.btn.peligro{background:#fff;color:var(--rojo);border:1px solid #fecdd3}
+.btn.peligro:hover{background:#fff1f2}
+.btn.sm{padding:6px 10px;font-size:.85rem;border-radius:8px}
+.chip{display:inline-block;background:var(--cat,#eee);color:#fff;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.precio{font-size:1.25rem;font-weight:800;margin:4px 0}
+.badge{position:absolute;top:8px;left:8px;background:#111827;color:#fff;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.badge.rojo{background:var(--rojo)}
+form{display:grid;gap:14px}
+.campo{display:grid;gap:5px}
+.campo label{font-size:.85rem;font-weight:700;color:var(--suave)}
+.campo input,.campo select,.campo textarea{padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:#fff;width:100%}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid #fecdd3;border-color:var(--rojo)}
+.campo .err{color:var(--rojo);font-size:.78rem;min-height:1em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.help{font-size:.82rem;color:var(--suave)}
+
+/* ============================================================
+   4. TARJETAS DE PRODUCTO
+   ============================================================ */
+.titulos{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:22px 0 12px;flex-wrap:wrap}
+.titulos h1,.titulos h2{margin:0}
+.filtros{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+.filtros .campo label{font-size:.75rem}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px;margin:18px 0 40px}
+.card{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;cursor:pointer;box-shadow:var(--sombra);transition:.15s;position:relative;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(16,24,40,.12)}
+.card-foto{height:140px;background:var(--cat,#eee);display:grid;place-items:center;position:relative}
+.card-foto img{width:100%;height:100%;object-fit:cover}
+.card-foto>span{font-size:3rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.card.agotado .card-foto img,.card.agotado .card-foto>span{filter:grayscale(1);opacity:.55}
+.card-body{padding:12px 14px 14px;display:grid;gap:3px;align-content:start}
+.card-body h3{margin:4px 0 0;font-size:1rem}
+.meta{margin:0;font-size:.82rem;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flag{position:absolute;top:6px;right:6px;background:rgba(255,255,255,.92);border:0;border-radius:8px;padding:5px 7px;cursor:pointer;font-size:.85rem;z-index:2}
+.flag:hover{background:#fff1f2}
+.vacio{background:var(--tarjeta);border:1px dashed var(--linea);border-radius:var(--radio);padding:40px 20px;text-align:center;color:var(--suave);grid-column:1/-1}
+
+/* ============================================================
+   5. PERFIL / FACULTAD / ADMIN / STATS
+   ============================================================ */
+.perfil{display:flex;gap:18px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:20px;align-items:center;flex-wrap:wrap}
+.perfil .avatar{width:84px;height:84px;font-size:2rem}
+.perfil .datos p{margin:2px 0;color:var(--suave);font-size:.9rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0}
+.kpi{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:16px}
+.kpi b{display:block;font-size:1.9rem;color:var(--rojo)}
+.kpi span{font-size:.85rem;color:var(--suave)}
+.barras{display:grid;gap:10px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:18px}
+.barra{display:grid;grid-template-columns:150px 1fr 46px;gap:10px;align-items:center;font-size:.87rem}
+.barra i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--rojo),#fb7185)}
+.barra .num{text-align:right;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{border:1px solid var(--linea);background:var(--tarjeta);border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:700;color:var(--suave)}
+.tabs button.activo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.lista-fila{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.lista-fila .t{font-weight:700}
+.lista-fila .s{font-size:.83rem;color:var(--suave)}
+.acc{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;background:var(--fondo);border:1px solid var(--linea);border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;color:var(--suave)}
+.fac-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.fac-chips button{border:1px solid var(--linea);background:var(--tarjeta);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.fac-chips button:hover{border-color:var(--rojo);color:var(--rojo)}
+
+/* ============================================================
+   6. MODAL Y AVISOS
+   ============================================================ */
+.fondo-modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;place-items:center;padding:16px;z-index:100;overflow:auto}
+.fondo-modal.abierto{display:grid}
+.modal{background:#fff;border-radius:16px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:20px}
+.modal .cerrar{float:right;border:0;background:var(--fondo);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem}
+.modal-detalle{display:grid;grid-template-columns:1fr;gap:6px}
+.modal-detalle .foto{border-radius:12px;background:var(--cat,#eee);min-height:170px;display:grid;place-items:center;overflow:hidden}
+.modal-detalle .foto img{width:100%;height:260px;object-fit:cover}
+.modal-detalle .foto span{font-size:4rem}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;z-index:200;display:none;max-width:90vw;box-shadow:var(--sombra)}
+#toast.ok{background:var(--ok)} #toast.error{background:var(--rojo)}
+footer.pie{border-top:1px solid var(--linea);padding:22px 0 30px;color:var(--suave);font-size:.85rem;text-align:center}
+
+/* ============================================================
+   7. RESPONSIVE (celular)
+   ============================================================ */
+@media(max-width:820px){
+  .burger{display:block}
+  .nav-links{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:10px}
+  .nav-links.abierto{display:flex}
+  .nav-links button{text-align:left}
+  .nav-right{width:100%;justify-content:flex-end;border-top:1px solid var(--linea);padding-top:8px}
+  .grid2{grid-template-columns:1fr}
+  .rejilla{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .barra{grid-template-columns:100px 1fr 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="logo" data-act="ir" data-vista="listado">🛍️ Mercado<span>Universitario</span></div>
+    <button class="burger" data-act="menu">☰</button>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="nav-right" id="navRight"></div>
+  </div>
+</header>
+
+<!-- ================= CONTENIDO ================= -->
+<main class="wrap" id="app"></main>
+<footer class="pie">Mercado Universitario · Proyecto escolar · Datos guardados en <b>localStorage</b></footer>
+
+<!-- ================= MODAL / AVISOS ================= -->
+<div class="fondo-modal" id="modal"><div class="modal" id="modalCuerpo"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   MERCADO UNIVERSITARIO
+   Arquitectura en 6 capas dentro de un solo archivo, pensada para migrarse
+   después a una base de datos real (sustituir la capa 2 por fetch/API):
+     1) Constantes de catálogo      2) Datos y persistencia (localStorage)
+     3) Sesión y roles              4) Utilidades (validación, formato)
+     5) Vistas (render)             6) Acciones (event delegation) + init
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CONSTANTES — categorías visuales por defecto
+   ========================================================================== */
+const LS_KEY = 'mercado_universitario_v1';
+const SES_KEY = 'mercado_universitario_sesion';
+const CATEGORIAS_BASE = [
+  {id:'c1', nombre:'Comida',              icono:'🍔', color:'#f97316'},
+  {id:'c2', nombre:'Dulces',              icono:'🍬', color:'#ec4899'},
+  {id:'c3', nombre:'Bebidas',             icono:'🥤', color:'#0ea5e9'},
+  {id:'c4', nombre:'Ropa y accesorios',   icono:'👕', color:'#8b5cf6'},
+  {id:'c5', nombre:'Libros y apuntes',    icono:'📚', color:'#059669'},
+  {id:'c6', nombre:'Tecnología',          icono:'💻', color:'#2563eb'},
+  {id:'c7', nombre:'Servicios',           icono:'🛠️', color:'#64748b'},
+  {id:'c8', nombre:'Otros',               icono:'📦', color:'#a16207'}
+];
+
+/* ==========================================================================
+   2. DATOS Y PERSISTENCIA — única capa que toca el almacenamiento.
+      Para usar una BD real, sólo hay que reemplazar load()/save().
+   ========================================================================== */
+let DB = null;
+
+function nuevoId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+function seed(){
+  const facultades = [
+    {id:'f1', nombre:'Ingeniería'},
+    {id:'f2', nombre:'Derecho'},
+    {id:'f3', nombre:'Medicina'},
+    {id:'f4', nombre:'Economía y Negocios'},
+    {id:'f5', nombre:'Artes y Diseño'}
+  ];
+  const estudiantes = [
+    {id:'u0', nombre:'Admin Campus', facultadId:'f1', carrera:'Administración del Sistema', semestre:1, contactoTipo:'correo',   contacto:'admin@uni.edu',   foto:'', rol:'admin'},
+    {id:'u1', nombre:'Ana Torres',   facultadId:'f1', carrera:'Ingeniería de Sistemas',   semestre:6, contactoTipo:'whatsapp', contacto:'5512345678', foto:'', rol:'vendedor'},
+    {id:'u2', nombre:'Luis Ramírez', facultadId:'f2', carrera:'Derecho',                  semestre:4, contactoTipo:'correo',   contacto:'luis@uni.edu',  foto:'', rol:'vendedor'},
+    {id:'u3', nombre:'Mariana López',facultadId:'f3', carrera:'Medicina',                 semestre:8, contactoTipo:'whatsapp', contacto:'5533445566', foto:'', rol:'vendedor'},
+    {id:'u4', nombre:'Carlos Pérez', facultadId:'f4', carrera:'Contaduría',               semestre:2, contactoTipo:'correo',   contacto:'carlos@uni.edu',foto:'', rol:'vendedor'},
+    {id:'u5', nombre:'Sofía Gómez',  facultadId:'f5', carrera:'Diseño Gráfico',           semestre:5, contactoTipo:'whatsapp', contacto:'5599887766', foto:'', rol:'vendedor'},
+    {id:'u6', nombre:'Diego Fernández',facultadId:'f1',carrera:'Ingeniería Industrial',   semestre:7, contactoTipo:'correo',   contacto:'diego@uni.edu', foto:'', rol:'vendedor'},
+    {id:'u7', nombre:'Valentina Ruiz',facultadId:'f2',carrera:'Derecho',                  semestre:6, contactoTipo:'whatsapp', contacto:'5511223344', foto:'', rol:'vendedor'},
+    {id:'u8', nombre:'Javier Mora',  facultadId:'f4', carrera:'Administración',           semestre:3, contactoTipo:'correo',   contacto:'javier@uni.edu',foto:'', rol:'vendedor'}
+    /* ↑ u0 es la cuenta de administrador de prueba */
+  ];
+  const P = (id,v,nombre,descripcion,precio,categoriaId,cantidad,ubicacion,horario,ventas,estado)=>(
+    {id, estudianteId:v, nombre, descripcion, precio, categoriaId, cantidad, ubicacion, horario,
+     foto:'', ventas, estado, creado: Date.now() - Math.floor(Math.random()*12)*86400000}
+  );
+  const productos = [
+    P('p1','u1','Hamburguesa casera','Carne, queso y lechuga, hecha al momento.',45,'c1',20,'Explanada de Ingeniería','Lun-Vie 8:00-14:00',63,'disponible'),
+    P('p2','u5','Brownies de chocolate','Docena de brownies húmedos con nuez.',25,'c2',15,'Edificio de Artes - Lobby','Lun y Mié 10:00-16:00',41,'disponible'),
+    P('p3','u4','Limonada de frutos rojos','Botella de 500 ml, natural.',20,'c3',30,'Cafetería Central','Lun-Vie 7:30-17:00',28,'disponible'),
+    P('p4','u5','Playera oversize con estampado','Algodón, tallas CH G M.',180,'c4',10,'Explanada Central','Mar y Jue 12:00-16:00',17,'disponible'),
+    P('p5','u2','Apuntes de Constitucional','Resumen de todo el semestre, impreso.',60,'c5',25,'Biblioteca - Planta baja','Lun-Vie 9:00-18:00',52,'disponible'),
+    P('p6','u1','Audífonos Bluetooth','Cancelación de ruido, con estuche.',450,'c6',5,'Edificio A - Explanada','Lun-Vie 13:00-18:00',9,'disponible'),
+    P('p7','u3','Impresión de tesis','Página a blanco y negro, empastado incluido.',8,'c7',500,'Edificio de Medicina - Pasillo 2','Lun-Sáb 8:00-20:00',120,'disponible'),
+    P('p8','u6','Asesoría de cálculo diferencial','Sesión de 1 hora, presencial o virtual.',150,'c7',8,'Biblioteca - Sala 3','Mar y Jue 16:00-19:00',22,'disponible'),
+    P('p9','u7','Galletas artesanales','Caja de 6 unidades, surtidas.',15,'c2',40,'Explanada de Derecho','Lun-Vie 8:00-13:00',74,'disponible'),
+    P('p10','u8','Sudadera con logo de la uni','Interior afelpado, todas las tallas.',350,'c4',12,'Cafetería Central','Lun-Vie 11:00-17:00',13,'disponible'),
+    P('p11','u3','Libro de anatomía usado','Edición en buen estado, subrayado mínimo.',220,'c5',2,'Biblioteca - Planta baja','Lun-Vie 9:00-18:00',6,'agotado'),
+    P('p12','u4','Panini y café','Combo de almuerzo rápido.',55,'c1',25,'Explanada Central','Lun-Vie 12:00-15:00',88,'disponible'),
+    P('p13','u1','Reparación de laptop','Diagnóstico, limpieza y cambio de pasta térmica.',250,'c7',6,'Edificio A - Explanada','Lun-Vie 15:00-19:00',19,'disponible'),
+    P('p14','u5','Pulseras tejidas a mano','Personalizadas con tus colores.',40,'c8',50,'Edificio de Artes - Lobby','Lun y Vie 10:00-15:00',35,'disponible'),
+    P('p15','u7','Agua de sabor 600 ml','Sabores: fresa, mango o limón.',12,'c3',60,'Explanada de Derecho','Lun-Vie 8:00-13:00',97,'disponible')
+  ];
+  return {facultades, categorias:CATEGORIAS_BASE.slice(), estudiantes, productos, reportes:[]};
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d && d.estudiantes && d.productos && d.facultades && d.categorias) return d;
+    }
+  }catch(e){ /* datos corruptos → se regenera semilla */ }
+  const nuevo = seed();
+  localStorage.setItem(LS_KEY, JSON.stringify(nuevo));
+  return nuevo;
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }   // ← sustituible por POST/PUT
+
+/* ==========================================================================
+   3. SESIÓN Y ROLES — visitante / vendedor / administrador
+   ========================================================================== */
+function guardarSesion(id){ id ? localStorage.setItem(SES_KEY, id) : localStorage.removeItem(SES_KEY); }
+function sesionId(){ return localStorage.getItem(SES_KEY); }
+function yo(){ return DB.estudiantes.find(u => u.id === sesionId()) || null; }
+function esAdmin(){ const u = yo(); return !!u && u.rol === 'admin'; }
+function esDueno(p){ const u = yo(); return !!u && (u.id === p.estudianteId || u.rol === 'admin'); }
+
+/* ==========================================================================
+   4. UTILIDADES — formato, escape, validación
+   ========================================================================== */
+const $  = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const money = n => '$' + Number(n||0).toLocaleString('es-MX',{maximumFractionDigits:2});
+const soloNum = v => v !== '' && !isNaN(parseFloat(v)) && parseFloat(v) > 0;
+
+function toast(msg, tipo){
+  const t = $('#toast'); t.textContent = msg; t.className = tipo || '';
+  t.style.display = 'block'; clearTimeout(t._h);
+  t._h = setTimeout(()=> t.style.display='none', 2800);
+}
+function validoContacto(tipo, valor){
+  const v = (valor||'').trim();
+  return tipo === 'whatsapp' ? /^\+?\d[\d\s-]{8,14}$/.test(v) : /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v);
+}
+function marcarError(input, texto){
+  const c = input.closest('.campo'); if(!c) return;
+  const e = c.querySelector('.err'); if(e) e.textContent = texto || '';
+  input.style.borderColor = texto ? 'var(--rojo)' : '';
+}
+function limpiarErrores(form){ form.querySelectorAll('.err').forEach(e => e.textContent=''); form.querySelectorAll('input,select,textarea').forEach(i => i.style.borderColor=''); }
+function fotoArchivo(file, cb){          // reduce la imagen antes de guardarla (ahorra localStorage)
+  const fr = new FileReader();
+  fr.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 480; let w = img.width, h = img.height;
+      if(w > max || h > max){ const r = Math.min(max/w, max/h); w = Math.round(w*r); h = Math.round(h*r); }
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      try{ cb(cv.toDataURL('image/jpeg', .8)); }catch(e){ cb(fr.result); }
+    };
+    img.onerror = () => cb(fr.result);
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+/* selectores de datos */
+const estudiante = id => DB.estudiantes.find(u => u.id === id);
+const facultad   = id => DB.facultades.find(f => f.id === id);
+const categoria  = id => DB.categorias.find(c => c.id === id) || {nombre:'Otros', icono:'📦', color:'#64748b'};
+const productosDe = uid => DB.productos.filter(p => p.estudianteId === uid);
+const facultadDeUsuario = u => facultad(u ? u.facultadId : null) || {id:'', nombre:'—'};
+
+/* ==========================================================================
+   5. ESTADO DE NAVEGACIÓN Y VISTAS
+   ========================================================================== */
+const state = {
+  vista:'listado',
+  param:null,
+  adminTab:'stats',
+  filtros:{q:'', cat:'', fac:'', carr:'', ubi:'', min:'', max:'', orden:'recientes'}
+};
+
+function ir(vista, param){ state.vista = vista; state.param = param || null; $('#navLinks').classList.remove('abierto'); render(); window.scrollTo({top:0}); }
+
+function render(){ renderNav(); $('#app').innerHTML = VISTAS[state.vista] ? VISTAS[state.vista]() : VISTAS.listado(); }
+
+function renderNav(){
+  const u = yo();
+  const links = [
+    {t:'📦 Productos', v:'listado'},
+    {t:'🎓 Facultades', v:'facultades'}
+  ];
+  if(u && u.rol === 'vendedor') links.push({t:'➕ Vender', v:'producto-formo'}, {t:'🗂️ Mis productos', v:'gestion'});
+  if(u && u.rol === 'admin')    links.push({t:'🛠️ Admin', v:'admin'}, {t:'🗂️ Mis productos', v:'gestion'});
+  $('#navLinks').innerHTML = links.map(l =>
+    `<button data-act="ir" data-vista="${l.v}" class="${state.vista===l.v?'activo':''}">${l.t}</button>`).join('');
+
+  $('#navRight').innerHTML = u
+    ? `<span class="avatar">${u.foto ? `<img src="${u.foto}" alt="">` : '👤'}</span>
+       <span class="help" style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.nombre)}</span>
+       <button class="btn sec sm" data-act="salir">Salir</button>`
+    : `<button class="btn sec sm" data-act="registro">Crear cuenta</button>
+       <button class="btn sm" data-act="entrar">Entrar</button>`;
+}
+
+/* ---------- filtros compartidos ---------- */
+function opcionesFacultades(sel){ return `<option value="">Todas</option>` + DB.facultades.map(f => `<option value="${f.id}" ${sel===f.id?'selected':''}>${esc(f.nombre)}</option>`).join(''); }
+function opcionesCategorias(sel){ return `<option value="">Todas</option>` + DB.categorias.map(c => `<option value="${c.id}" ${sel===c.id?'selected':''}>${c.icono} ${esc(c.nombre)}</option>`).join(''); }
+function opcionesCarreras(fac, sel){
+  const lista = [...new Set(DB.estudiantes.filter(u => u.rol !== 'admin' && (!fac || u.facultadId === fac)).map(u => u.carrera))].sort();
+  return `<option value="">Todas</option>` + lista.map(c => `<option value="${esc(c)}" ${sel===c?'selected':''}>${esc(c)}</option>`).join('');
+}
+function opcionesUbicaciones(sel){
+  const lista = [...new Set(DB.productos.map(p => p.ubicacion))].sort();
+  return `<option value="">Todas</option>` + lista.map(u => `<option value="${esc(u)}" ${sel===u?'selected':''}>${esc(u)}</option>`).join('');
+}
+function filtrar(){
+  const f = state.filtros;
+  let arr = DB.productos.filter(p => {
+    const v = estudiante(p.estudianteId); if(!v) return false;
+    if(f.q && !p.nombre.toLowerCase().includes(f.q.toLowerCase())) return false;
+    if(f.cat && p.categoriaId !== f.cat) return false;
+    if(f.fac && v.facultadId !== f.fac) return false;
+    if(f.carr && v.carrera !== f.carr) return false;
+    if(f.ubi && p.ubicacion !== f.ubi) return false;
+    if(f.min !== '' && p.precio < parseFloat(f.min)) return false;
+    if(f.max !== '' && p.precio > parseFloat(f.max)) return false;
+    return true;
+  });
+  if(f.orden === 'precio')    arr.sort((a,b) => a.precio - b.precio);
+  else if(f.orden === 'pop')  arr.sort((a,b) => b.ventas - a.ventas);
+  else                        arr.sort((a,b) => b.creado - a.creado);
+  return arr;
+}
+
+/* ---------- tarjeta de producto ---------- */
+function tarjeta(p){
+  const v = estudiante(p.estudianteId) || {nombre:'—'};
+  const f = facultadDeUsuario(v), c = categoria(p.categoriaId);
+  const agotado = p.estado === 'agotado';
+  return `<article class="card ${agotado?'agotado':''}" style="--cat:${c.color}" data-act="producto" data-id="${p.id}">
+    <div class="card-foto">
+      ${p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : `<span>${c.icono}</span>`}
+      ${agotado ? '<span class="badge rojo">Agotado</span>' : ''}
+      <button class="flag" data-act="reportar" data-id="${p.id}" title="Reportar publicación">🚩</button>
+    </div>
+    <div class="card-body">
+      <span class="chip" style="--cat:${c.color}">${c.icono} ${esc(c.nombre)}</span>
+      <div class="precio">${money(p.precio)}</div>
+      <h3>${esc(p.nombre)}</h3>
+      <p class="meta">👤 ${esc(v.nombre)} · ${esc(f.nombre)}</p>
+      <p class="meta">📍 ${esc(p.ubicacion)} · 🕐 ${esc(p.horario)}</p>
+    </div>
+  </article>`;
+}
+const rejilla = lista => lista.length
+  ? `<div class="rejilla">${lista.map(tarjeta).join('')}</div>`
+  : `<div class="rejilla"><div class="vacio">😕 No hay productos con esos filtros.<br><br><button class="btn sec sm" data-act="limpiar">Limpiar filtros</button></div></div>`;
+
+/* ==========================================================================
+   5.1 VISTA: listado general con búsqueda, filtros y orden
+   ========================================================================== */
+function vistaListado(){
+  const f = state.filtros;
+  return `<div class="titulos">
+      <div><h1>Productos de toda la universidad</h1><p class="help">${DB.productos.length} publicaciones de ${DB.facultades.length} facultades</p></div>
+      <button class="btn" data-act="producto-formo">➕ Publicar producto</button>
+    </div>
+
+    <div class="filtros">
+      <div class="campo"><label>Buscar</label><input id="fq" placeholder="Nombre del producto" value="${esc(f.q)}"></div>
+      <div class="campo"><label>Categoría</label><select id="fcat">${opcionesCategorias(f.cat)}</select></div>
+      <div class="campo"><label>Facultad</label><select id="ffac">${opcionesFacultades(f.fac)}</select></div>
+      <div class="campo"><label>Carrera</label><select id="fcarr">${opcionesCarreras(f.fac, f.carr)}</select></div>
+      <div class="campo"><label>Ubicación</label><select id="fubi">${opcionesUbicaciones(f.ubi)}</select></div>
+      <div class="campo"><label>Precio mínimo</label><input id="fmin" type="number" min="0" placeholder="0" value="${esc(f.min)}"></div>
+      <div class="campo"><label>Precio máximo</label><input id="fmax" type="number" min="0" placeholder="9999" value="${esc(f.max)}"></div>
+      <div class="campo"><label>Ordenar por</label><select id="forden">
+        <option value="recientes" ${f.orden==='recientes'?'selected':''}>Más recientes</option>
+        <option value="precio" ${f.orden==='precio'?'selected':''}>Precio: menor a mayor</option>
+        <option value="pop" ${f.orden==='pop'?'selected':''}>Más populares</option>
+      </select></div>
+    </div>
+
+    <div class="fac-chips">
+      <button data-act="facultad" data-id="">🌐 Todas</button>
+      ${DB.facultades.map(x => `<button data-act="facultad" data-id="${x.id}">🎓 ${esc(x.nombre)}</button>`).join('')}
+    </div>
+
+    ${rejilla(filtrar())}`;
+}
+
+/* ==========================================================================
+   5.2 VISTA: índice de facultades
+   ========================================================================== */
+function vistaFacultades(){
+  return `<div class="titulos"><div><h1>Facultades</h1><p class="help">Elige una facultad para ver todo lo que se vende allí.</p></div></div>
+  <div class="rejilla">
+    ${DB.facultades.map(f => {
+      const pros = DB.estudiantes.filter(u => u.facultadId === f.id && u.rol !== 'admin');
+      const prods = DB.productos.filter(p => { const v = estudiante(p.estudianteId); return v && v.facultadId === f.id; });
+      const suma = prods.reduce((a,p) => a + p.precio, 0);
+      return `<article class="card" style="--cat:#e11d48" data-act="facultad" data-id="${f.id}">
+        <div class="card-foto"><span>🎓</span></div>
+        <div class="card-body">
+          <h3>${esc(f.nombre)}</h3>
+          <div class="precio">${prods.length} productos</div>
+          <p class="meta">👥 ${prods.length ? pros.filter(u => productosDe(u.id).length).length : 0} vendedores activos</p>
+          <p class="meta">💰 Precio promedio ${prods.length ? money(Math.round(suma/prods.length)) : '—'}</p>
+        </div>
+      </article>`;
+    }).join('')}
+  </div>`;
+}
+
+/* ==========================================================================
+   5.3 VISTA: detalle de una facultad
+   ========================================================================== */
+function vistaFacultad(){
+  const f = facultad(state.param);
+  if(!f) return vistaFacultades();
+  const pros = DB.estudiantes.filter(u => u.facultadId === f.id && u.rol !== 'admin');
+  const ids = pros.map(u => u.id);
+  const prods = DB.productos.filter(p => ids.includes(p.estudianteId)).sort((a,b) => b.creado - a.creado);
+  return `<div class="titulos">
+      <div><h1>🎓 ${esc(f.nombre)}</h1><p class="help">${prods.length} productos · ${pros.length} estudiantes inscritos</p></div>
+      <button class="btn sec" data-act="ir" data-vista="listado">← Volver al listado</button>
+    </div>
+    <div class="fac-chips">${pros.map(u => `<button data-act="vendedor" data-id="${u.id}">👤 ${esc(u.nombre)}${productosDe(u.id).length ? ` (${productosDe(u.id).length})` : ''}</button>`).join('') || '<span class="help">Aún no hay estudiantes registrados.</span>'}</div>
+    ${rejilla(prods)}`;
+}
+
+/* ==========================================================================
+   5.4 VISTA: perfil de un estudiante vendedor
+   ========================================================================== */
+function vistaVendedor(){
+  const u = estudiante(state.param);
+  if(!u) return vistaListado();
+  const f = facultadDeUsuario(u), prods = productosDe(u.id);
+  const contacto = u.contactoTipo === 'whatsapp'
+    ? `<a class="btn ok sm" target="_blank" rel="noopener" href="https://wa.me/52${String(u.contacto).replace(/\D/g,'')}">💬 WhatsApp ${esc(u.contacto)}</a>`
+    : `<a class="btn ok sm" href="mailto:${esc(u.contacto)}">✉️ ${esc(u.contacto)}</a>`;
+  return `<div class="titulos">
+      <div><button class="btn sec sm" data-act="ir" data-vista="listado">← Volver</button></div>
+    </div>
+    <div class="perfil">
+      <span class="avatar">${u.foto ? `<img src="${u.foto}" alt="">` : '👤'}</span>
+      <div class="datos">
+        <h2 style="margin:0">${esc(u.nombre)}</h2>
+        <p>🎓 ${esc(f.nombre)} · ${esc(u.carrera)} · ${u.semestre}º semestre</p>
+        <p>📦 ${prods.length} publicaciones · ${prods.filter(p=>p.estado==='disponible').length} disponibles</p>
+        <p>${contacto}</p>
+      </div>
+      <div class="acc" style="margin-left:auto">
+        ${u.id === (yo()||{}).id ? '<button class="btn sm" data-act="producto-formo">➕ Publicar</button>' : ''}
+      </div>
+    </div>
+    <div class="titulos"><h2>Sus productos</h2></div>
+    ${rejilla(prods)}`;
+}
+
+/* ==========================================================================
+   5.5 VISTA: gestión de productos del vendedor
+   ========================================================================== */
+function vistaGestion(){
+  const u = yo();
+  if(!u) { setTimeout(()=>ir('listado'),0); return ''; }
+  const prods = productosDe(u.id).sort((a,b) => b.creado - a.creado);
+  return `<div class="titulos">
+      <div><h1>🗂️ Mis productos</h1><p class="help">Edita, elimina, marca como agotado o registra ventas.</p></div>
+      <button class="btn" data-act="producto-formo">➕ Nuevo producto</button>
+    </div>
+    ${prods.length ? prods.map(p => {
+      const c = categoria(p.categoriaId);
+      return `<div class="lista-fila">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="card-foto" style="--cat:${c.color};width:56px;height:56px;border-radius:10px;font-size:1.5rem">
+            ${p.foto ? `<img src="${p.foto}" alt="">` : c.icono}
+          </div>
+          <div>
+            <div class="t">${esc(p.nombre)} ${p.estado==='agotado'?'<span class="pill" style="color:var(--rojo)">Agotado</span>':''}</div>
+            <div class="s">${money(p.precio)} · ${c.icono} ${esc(c.nombre)} · ${esc(p.ubicacion)} · stock ${p.cantidad} · ${p.ventas} ventas</div>
+          </div>
+        </div>
+        <div class="acc">
+          <button class="btn sec sm" data-act="editar" data-id="${p.id}">✏️ Editar</button>
+          <button class="btn sec sm" data-act="agotar" data-id="${p.id}">${p.estado==='agotado'?'✅ Disponible':'🚫 Agotar'}</button>
+          <button class="btn ok sm" data-act="venta" data-id="${p.id}">＋1 venta</button>
+          <button class="btn peligro sm" data-act="borrar" data-id="${p.id}">🗑️</button>
+        </div>
+      </div>`;
+    }).join('') : `<div class="vacio">Aún no publicas nada.<br><br><button class="btn sm" data-act="producto-formo">Publicar mi primer producto</button></div>`}`;
+}
+
+/* ==========================================================================
+   5.6 VISTA: formulario de producto (alta y edición)
+   ========================================================================== */
+function vistaProductoForm(){
+  const u = yo();
+  if(!u){ setTimeout(()=>entrarModal(),0); setTimeout(()=>ir('listado'),0); return ''; }
+  const p = state.param ? DB.productos.find(x => x.id === state.param) : null;
+  if(p && !esDueno(p)) { setTimeout(()=>ir('listado'),0); return ''; }
+  const ed = !!p;
+  return `<div class="titulos"><div><h1>${ed?'✏️ Editar producto':'➕ Nuevo producto'}</h1><p class="help">Todos los campos marcados con * son obligatorios.</p></div>
+    <button class="btn sec" data-act="ir" data-vista="${ed && u.rol==='vendedor' ? 'gestion':'listado'}">Cancelar</button></div>
+  <div class="modal" style="max-width:720px;margin-bottom:40px;box-shadow:var(--sombra)">
+    <form id="formProducto" novalidate>
+      <input type="hidden" name="id" value="${p?p.id:''}">
+      <div class="campo"><label>Nombre del producto o servicio *</label><input name="nombre" maxlength="60" value="${p?esc(p.nombre):''}" placeholder="Ej. Hamburguesa casera"><span class="err"></span></div>
+      <div class="campo"><label>Descripción corta *</label><textarea name="descripcion" rows="3" maxlength="180" placeholder="Máximo 180 caracteres">${p?esc(p.descripcion):''}</textarea><span class="err"></span></div>
+      <div class="grid2">
+        <div class="campo"><label>Precio (MXN) *</label><input name="precio" type="number" min="0.5" step="0.5" value="${p?p.precio:''}" placeholder="45"><span class="err"></span></div>
+        <div class="campo"><label>Cantidad disponible *</label><input name="cantidad" type="number" min="1" value="${p?p.cantidad:''}" placeholder="10"><span class="err"></span></div>
+      </div>
+      <div class="grid2">
+        <div class="campo"><label>Categoría *</label><select name="categoriaId">${DB.categorias.map(c=>`<option value="${c.id}" ${p&&p.categoriaId===c.id?'selected':''}>${c.icono} ${esc(c.nombre)}</option>`).join('')}</select><span class="err"></span></div>
+        <div class="campo"><label>Estado</label><select name="estado">
+          <option value="disponible" ${p&&p.estado==='disponible'?'selected':''}>Disponible</option>
+          <option value="agotado" ${p&&p.estado==='agotado'?'selected':''}>Agotado</option>
+        </select><span class="err"></span></div>
+      </div>
+      <div class="grid2">
+        <div class="campo"><label>Ubicación en el campus *</label><input name="ubicacion" list="ubicacionesList" value="${p?esc(p.ubicacion):''}" placeholder="Ej. Cafetería Central"><span class="err"></span></div>
+        <div class="campo"><label>Horario de venta *</label><input name="horario" value="${p?esc(p.horario):''}" placeholder="Ej. Lun-Vie 8:00-14:00"><span class="err"></span></div>
+      </div>
+      <datalist id="ubicacionesList">${[...new Set(DB.productos.map(x=>x.ubicacion))].map(u2=>`<option value="${esc(u2)}">`).join('')}</datalist>
+      <div class="campo"><label>Foto del producto (opcional)</label><input name="foto" type="file" accept="image/*"><span class="help" id="fotoAyuda">${p&&p.foto?'Ya tiene foto. Sube otra para reemplazarla.':'Se recorta automáticamente para ahorrar espacio.'}</span></div>
+      <div class="campo"><label>Vista previa</label>
+        <div class="card-foto" id="preview" style="--cat:${categoria(p?p.categoriaId:'c1').color};height:150px;border-radius:12px">
+          ${p&&p.foto?`<img src="${p.foto}" alt="">`:categoria(p?p.categoriaId:'c1').icono}
+        </div>
+      </div>
+      <button class="btn" type="submit">${ed?'Guardar cambios':'Publicar producto'}</button>
+    </form>
+  </div>`;
+}
+
+/* ==========================================================================
+   5.7 VISTA: registro de estudiante
+   ========================================================================== */
+function vistaRegistro(){
+  return `<div class="titulos"><div><h1>Crear cuenta de estudiante</h1><p class="help">Sólo estudiantes de la comunidad universitaria.</p></div></div>
+  <div class="modal" style="max-width:640px;margin-bottom:40px;box-shadow:var(--sombra)">
+    <form id="formRegistro" novalidate>
+      <div class="campo"><label>Nombre completo *</label><input name="nombre" maxlength="60" placeholder="Ej. Ana Torres"><span class="err"></span></div>
+      <div class="grid2">
+        <div class="campo"><label>Facultad *</label><select name="facultadId">${DB.facultades.map(f=>`<option value="${f.id}">${esc(f.nombre)}</option>`).join('')}</select><span class="err"></span></div>
+        <div class="campo"><label>Carrera *</label><input name="carrera" maxlength="60" placeholder="Ej. Ingeniería de Sistemas"><span class="err"></span></div>
+      </div>
+      <div class="grid2">
+        <div class="campo"><label>Semestre *</label><input name="semestre" type="number" min="1" max="12" placeholder="5"><span class="err"></span></div>
+        <div class="campo"><label>Tipo de contacto</label><select name="contactoTipo">
+          <option value="whatsapp">WhatsApp</option><option value="correo">Correo institucional</option>
+        </select><span class="err"></span></div>
+      </div>
+      <div class="campo"><label>_contacto_ *</label><input name="contacto" placeholder="5512345678 o nombre@uni.edu"><span class="err"></span></div>
+      <div class="campo"><label>Foto (opcional)</label><input name="foto" type="file" accept="image/*"><span class="err"></span></div>
+      <button class="btn" type="submit">Crear cuenta</button>
+      <p class="help">¿Ya tienes cuenta? <a href="#" data-act="entrar" style="color:var(--rojo);font-weight:700">Inicia sesión</a></p>
+    </form>
+  </div>`;
+}
+
+/* ==========================================================================
+   5.8 VISTA: panel de administrador (stats + catálogo + reportes)
+   ========================================================================== */
+function vistaAdmin(){
+  if(!esAdmin()){ setTimeout(()=>ir('listado'),0); return ''; }
+  const tabs = [['stats','📊 Estadísticas'],['pubs','🗑️ Publicaciones'],['rep','🚩 Reportes'],['fac','🎓 Facultades'],['cat','🏷️ Categorías']];
+  return `<div class="titulos"><div><h1>🛠️ Panel de administración</h1><p class="help">Catálogo, publicaciones y reportes de toda la comunidad.</p></div></div>
+    <div class="tabs">${tabs.map(t=>`<button class="${state.adminTab===t[0]?'activo':''}" data-act="admin-tab" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
+    ${ADMIN[state.adminTab]()}`;
+}
+
+const ADMIN = {
+  stats(){
+    const vendedores = DB.estudiantes.filter(u => u.rol !== 'admin');
+    const porFac = DB.facultades.map(f => ({
+      f, n: DB.productos.filter(p => { const v = estudiante(p.estudianteId); return v && v.facultadId === f.id; }).length,
+      v: vendedores.filter(u => u.facultadId === f.id).length
+    })).sort((a,b) => b.n - a.n);
+    const max = Math.max(1, ...porFac.map(x => x.n));
+    const porCat = DB.categorias.map(c => ({
+      c, ventas: DB.productos.filter(p => p.categoriaId === c.id).reduce((a,p) => a + p.ventas, 0),
+      n: DB.productos.filter(p => p.categoriaId === c.id).length
+    })).sort((a,b) => b.ventas - a.ventas);
+    const catTop = porCat[0];
+    const facTop = [...porFac].sort((a,b) => (b.n*2+b.v) - (a.n*2+a.v))[0];
+    const agotados = DB.productos.filter(p => p.estado === 'agotado').length;
+
+    return `<div class="kpis">
+        <div class="kpi"><b>${vendedores.length}</b><span>Total de vendedores</span></div>
+        <div class="kpi"><b>${DB.productos.length}</b><span>Total de productos</span></div>
+        <div class="kpi"><b>${catTop && catTop.ventas ? esc(catTop.c.nombre) : '—'}</b><span>Categoría más vendida (${catTop?catTop.ventas:0} ventas)</span></div>
+        <div class="kpi"><b>${facTop ? esc(facTop.f.nombre) : '—'}</b><span>Facultad más activa (${facTop?facTop.n:0} productos)</span></div>
+      </div>
+
+      <div class="barras">
+        <h3 style="margin-top:0">Productos por facultad</h3>
+        ${porFac.map(x => `<div class="barra"><span>${esc(x.f.nombre)}</span><i style="width:${Math.round(x.n/max*100)}%"></i><span class="num">${x.n}</span></div>`).join('')}
+        <hr style="border:0;border-top:1px solid var(--linea);margin:6px 0">
+        <h3 style="margin:0">Productos por categoría</h3>
+        ${porCat.map(x => `<div class="barra"><span>${x.c.icono} ${esc(x.c.nombre)}</span><i style="width:${Math.round(x.n/Math.max(1,...porCat.map(y=>y.n))*100)}%"></i><span class="num">${x.n}</span></div>`).join('')}
+        <p class="help" style="margin:4px 0 0">Productos agotados: ${agotados} · Reportes abiertos: ${DB.reportes.length}</p>
+      </div>`;
+  },
+
+  pubs(){
+    const arr = [...DB.productos].sort((a,b) => b.creado - a.creado);
+    return arr.length ? arr.map(p => {
+      const v = estudiante(p.estudianteId) || {nombre:'—'};
+      const c = categoria(p.categoriaId);
+      return `<div class="lista-fila">
+        <div><div class="t">${c.icono} ${esc(p.nombre)} · ${money(p.precio)}</div>
+          <div class="s">👤 ${esc(v.nombre)} · 📍 ${esc(p.ubicacion)} · ${p.estado==='agotado'?'🚫 Agotado':'✅ Disponible'} · ${p.ventas} ventas</div></div>
+        <div class="acc">
+          <button class="btn sec sm" data-act="producto" data-id="${p.id}">Ver</button>
+          <button class="btn peligro sm" data-act="borrar" data-id="${p.id}">🗑️ Eliminar</button>
+        </div>
+      </div>`;
+    }).join('') : '<div class="vacio">No hay publicaciones.</div>';
+  },
+
+  rep(){
+    if(!DB.reportes.length) return '<div class="vacio">🚩 No hay reportes pendientes.</div>';
+    return DB.reportes.map(r => {
+      const p = DB.productos.find(x => x.id === r.productoId);
+      if(!p) return `<div class="lista-fila"><div><div class="t">Reporte huérfano</div><div class="s">${esc(r.motivo)}</div></div>
+        <button class="btn peligro sm" data-act="descartar-rep" data-id="${r.id}">Descartar</button></div>`;
+      const v = estudiante(p.estudianteId) || {nombre:'—'};
+      return `<div class="lista-fila">
+        <div><div class="t">🚩 ${esc(p.nombre)} de ${esc(v.nombre)}</div>
+          <div class="s">Motivo: ${esc(r.motivo)} · ${new Date(r.fecha).toLocaleString('es-MX')}</div></div>
+        <div class="acc">
+          <button class="btn peligro sm" data-act="borrar" data-id="${p.id}">🗑️ Eliminar publicación</button>
+          <button class="btn sec sm" data-act="descartar-rep" data-id="${r.id}">Descartar</button>
+        </div>
+      </div>`;
+    }).join('');
+  },
+
+  fac(){
+    return `<form id="formFacultad" class="filtros" style="grid-template-columns:1fr auto">
+        <div class="campo"><label>Nueva facultad</label><input name="nombre" maxlength="60" placeholder="Ej. Ciencias de la Salud"><span class="err"></span></div>
+        <button class="btn" type="submit">Agregar</button>
+      </form>
+      <div style="margin-top:16px">
+      ${DB.facultades.map(f => {
+        const n = DB.estudiantes.filter(u => u.facultadId === f.id).length;
+        return `<div class="lista-fila"><div><div class="t">${esc(f.nombre)}</div><div class="s">${n} estudiantes asociados</div></div>
+          <div class="acc"><button class="btn peligro sm" data-act="borrar-fac" data-id="${f.id}">Eliminar</button></div></div>`;
+      }).join('')}</div>`;
+  },
+
+  cat(){
+    return `<form id="formCategoria" class="filtros" style="grid-template-columns:1fr 1fr auto">
+        <div class="campo"><label>Nueva categoría</label><input name="nombre" maxlength="40" placeholder="Ej. Deportes"><span class="err"></span></div>
+        <div class="campo"><label>Ícono (emoji)</label><input name="icono" maxlength="4" value="📦"></div>
+        <button class="btn" type="submit">Agregar</button>
+      </form>
+      <div style="margin-top:16px">
+      ${DB.categorias.map(c => {
+        const n = DB.productos.filter(p => p.categoriaId === c.id).length;
+        return `<div class="lista-fila"><div class="t" style="display:flex;gap:8px;align-items:center">
+            <span class="chip" style="--cat:${c.color}">${c.icono} ${esc(c.nombre)}</span> ${n} productos</div>
+          <div class="acc"><button class="btn peligro sm" data-act="borrar-cat" data-id="${c.id}">Eliminar</button></div></div>`;
+      }).join('')}</div>`;
+  }
+};
+
+const VISTAS = {
+  listado: vistaListado,
+  facultades: vistaFacultades,
+  facultad: vistaFacultad,
+  vendedor: vistaVendedor,
+  gestion: vistaGestion,
+  'producto-formo': vistaProductoForm,
+  registro: vistaRegistro,
+  admin: vistaAdmin
+};
+
+/* ==========================================================================
+   6. MODALES (detalle, login, reporte) y ACCIONES
+   ========================================================================== */
+function abrirModal(html){ $('#modalCuerpo').innerHTML = html; $('#modal').classList.add('abierto'); }
+function cerrarModal(){ $('#modal').classList.remove('abierto'); $('#modalCuerpo').innerHTML=''; }
+
+function detalleModal(id){
+  const p = DB.productos.find(x => x.id === id); if(!p) return;
+  const v = estudiante(p.estudianteId) || {nombre:'—', id:''};
+  const f = facultadDeUsuario(v), c = categoria(p.categoriaId), dueno = esDueno(p);
+  const contacto = v.contactoTipo === 'whatsapp'
+    ? `<a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/52${String(v.contacto).replace(/\D/g,'')}">💬 Escribir por WhatsApp</a>`
+    : `<a class="btn ok" href="mailto:${esc(v.contacto)}">✉️ Enviar correo</a>`;
+  abrirModal(`<button class="cerrar" data-act="cerrar">✕</button>
+    <div class="modal-detalle" style="--cat:${c.color}">
+      <div class="foto">${p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : c.icono}</div>
+      <span class="chip" style="--cat:${c.color};justify-self:start;margin-top:8px">${c.icono} ${esc(c.nombre)}</span>
+      <h2 style="margin:6px 0 0">${esc(p.nombre)} ${p.estado==='agotado'?'<span class="pill" style="color:var(--rojo)">Agotado</span>':''}</h2>
+      <div class="precio">${money(p.precio)} <span class="help">· ${p.cantidad} disponibles · ${p.ventas} ventas</span></div>
+      <p>${esc(p.descripcion)}</p>
+      <p class="meta" style="white-space:normal">📍 <b>Ubicación:</b> ${esc(p.ubicacion)}<br>🕐 <b>Horario:</b> ${esc(p.horario)}</p>
+      <p class="meta" style="white-space:normal">👤 Vendedor: <b>${esc(v.nombre)}</b> · ${esc(f.nombre)} · ${esc(v.carrera||'')}</p>
+      <div class="acc" style="margin:10px 0 4px">
+        ${contacto}
+        <button class="btn sec" data-act="vendedor" data-id="${v.id}">Ver perfil</button>
+        ${f.id ? `<button class="btn sec" data-act="facultad" data-id="${f.id}">Ver facultad</button>` : ''}
+        ${dueno ? `<button class="btn sec" data-act="editar" data-id="${p.id}">✏️ Editar</button>
+                   <button class="btn sec" data-act="agotar" data-id="${p.id}">${p.estado==='agotado'?'✅ Disponible':'🚫 Agotar'}</button>` : ''}
+        ${dueno ? `<button class="btn peligro sm" data-act="borrar" data-id="${p.id}">🗑️ Eliminar</button>` : ''}
+        ${!dueno ? `<button class="btn peligro sm" data-act="reportar" data-id="${p.id}">🚩 Reportar</button>` : ''}
+      </div>
+    </div>`);
+}
+
+function entrarModal(){
+  abrirModal(`<button class="cerrar" data-act="cerrar">✕</button>
+    <h2>Entrar</h2>
+    <form id="formLogin" novalidate>
+      <div class="campo"><label>Usuario (correo institucional o "admin")</label><input name="usuario" placeholder="admin"><span class="err"></span></div>
+      <div class="campo"><label>Contraseña</label><input name="clave" type="password" placeholder="••••••"><span class="err"></span></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <hr style="border:0;border-top:1px solid var(--linea);margin:16px 0">
+    <p class="help"><b>Acceso de prueba para administrador:</b><br>usuario <code>admin</code> · contraseña <code>admin123</code></p>
+    <p class="help">Cuentas de estudiantes demo (sin contraseña):</p>
+    <select id="entrarRapido" style="width:100%;padding:10px;border:1px solid var(--linea);border-radius:10px">
+      ${DB.estudiantes.filter(u => u.rol !== 'admin').map(u => `<option value="${u.id}">${esc(u.nombre)} · ${esc(facultadDeUsuario(u).nombre)}</option>`).join('')}
+    </select>
+    <button class="btn sec" style="width:100%;margin-top:8px" data-act="entrar-rapido">Entrar con esa cuenta demo</button>
+    <p class="help" style="text-align:center">¿No tienes cuenta? <a href="#" data-act="registro" style="color:var(--rojo);font-weight:700">Regístrate</a></p>`);
+}
+
+function reportarModal(id){
+  const p = DB.productos.find(x => x.id === id); if(!p) return;
+  abrirModal(`<button class="cerrar" data-act="cerrar">✕</button>
+    <h2>🚩 Reportar publicación</h2>
+    <p class="help">Producto: <b>${esc(p.nombre)}</b>. El equipo revisará tu reporte.</p>
+    <form id="formReporte" novalidate>
+      <input type="hidden" name="productoId" value="${p.id}">
+      <div class="campo"><label>Motivo *</label>
+        <textarea name="motivo" rows="4" maxlength="200" placeholder="Describe por qué esta publicación es inapropiada o prohibida"></textarea>
+        <span class="err"></span></div>
+      <button class="btn peligro" type="submit">Enviar reporte</button>
+    </form>`);
+}
+
+/* --------- acciones disponibles (event delegation) --------- */
+const ACCIONES = {
+  ir: el => ir(el.dataset.vista),
+  menu: () => $('#navLinks').classList.toggle('abierto'),
+  cerrar: () => cerrarModal(),
+
+  producto: el => detalleModal(el.dataset.id),
+  vendedor: el => { cerrarModal(); ir('vendedor', el.dataset.id); },
+  facultad: el => { cerrarModal(); el.dataset.id ? ir('facultad', el.dataset.id) : ir('listado'); },
+
+  limpiar: () => { state.filtros = {q:'',cat:'',fac:'',carr:'',ubi:'',min:'',max:'',orden:'recientes'}; render(); },
+
+  registro: () => { cerrarModal(); ir('registro'); },
+  entrar: () => entrarModal(),
+  salir: () => { guardarSesion(null); toast('Sesión cerrada'); ir('listado'); },
+  'entrar-rapido': () => {
+    const id = $('#entrarRapido').value;
+    if(id){ guardarSesion(id); cerrarModal(); toast('Hola, ' + estudiante(id).nombre, 'ok'); ir('listado'); }
+  },
+
+  'producto-formo': () => { if(!yo()) return entrarModal(); ir('producto-formo', null); },
+  editar: el => { cerrarModal(); if(!yo()) return entrarModal(); ir('producto-formo', el.dataset.id); },
+
+  agotar: el => {
+    const p = DB.productos.find(x => x.id === el.dataset.id); if(!p || !esDueno(p)) return;
+    p.estado = p.estado === 'agotado' ? 'disponible' : 'agotado';
+    save(); cerrarModal(); render(); toast(p.estado === 'agotado' ? 'Marcado como agotado' : 'Marcado como disponible', 'ok');
+  },
+  venta: el => {
+    const p = DB.productos.find(x => x.id === el.dataset.id); if(!p || !esDueno(p)) return;
+    p.ventas++; if(p.cantidad > 0) p.cantidad--;
+    if(p.cantidad === 0) p.estado = 'agotado';
+    save(); render(); toast('Venta registrada', 'ok');
+  },
+  borrar: el => {
+    const p = DB.productos.find(x => x.id === el.dataset.id); if(!p) return;
+    if(!esDueno(p)) return toast('No tienes permiso', 'error');
+    if(!confirm('¿Eliminar "' + p.nombre + '"?')) return;
+    DB.productos = DB.productos.filter(x => x.id !== p.id);
+    DB.reportes = DB.reportes.filter(r => r.productoId !== p.id);
+    save(); cerrarModal(); render(); toast('Publicación eliminada', 'ok');
+  },
+  reportar: el => reportarModal(el.dataset.id),
+
+  'admin-tab': el => { state.adminTab = el.dataset.tab; render(); },
+  'descartar-rep': el => { DB.reportes = DB.reportes.filter(r => r.id !== el.dataset.id); save(); render(); toast('Reporte descartado', 'ok'); },
+  'borrar-fac': el => {
+    const usados = DB.estudiantes.some(u => u.facultadId === el.dataset.id);
+    if(usados) return toast('No se puede: hay estudiantes en esa facultad', 'error');
+    if(!confirm('¿Eliminar esta facultad?')) return;
+    DB.facultades = DB.facultades.filter(f => f.id !== el.dataset.id); save(); render(); toast('Facultad eliminada', 'ok');
+  },
+  'borrar-cat': el => {
+    const usados = DB.productos.some(p => p.categoriaId === el.dataset.id);
+    if(usados) return toast('No se puede: hay productos en esa categoría', 'error');
+    if(!confirm('¿Eliminar esta categoría?')) return;
+    DB.categorias = DB.categorias.filter(c => c.id !== el.dataset.id); save(); render(); toast('Categoría eliminada', 'ok');
+  }
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const fn = ACCIONES[el.dataset.act];
+  if(fn){ if(el.tagName === 'A') e.preventDefault(); fn(el); }
+});
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') cerrarModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarModal(); });
+
+/* --------- filtros en vivo (sin perder el foco del input) --------- */
+const MAPA_FILTROS = {fq:'q', fcat:'cat', ffac:'fac', fcarr:'carr', fubi:'ubi', fmin:'min', fmax:'max', forden:'orden'};
+function aplicarFiltro(el){
+  const key = MAPA_FILTROS[el.id]; if(!key) return;
+  state.filtros[key] = el.value;
+  if(key === 'fac'){ state.filtros.carr = ''; const c = document.getElementById('fcarr'); if(c) c.innerHTML = opcionesCarreras(el.value, ''); }
+  const rej = document.querySelector('#app .rejilla');
+  if(rej) rej.outerHTML = rejilla(filtrar());
+}
+document.addEventListener('input', e => { if(MAPA_FILTROS[e.target.id]) aplicarFiltro(e.target); });
+document.addEventListener('change', e => { if(MAPA_FILTROS[e.target.id]) aplicarFiltro(e.target); });
+
+/* --------- vistas previas de foto --------- */
+document.addEventListener('change', e => {
+  if(e.target.type !== 'file' || !e.target.files[0]) return;
+  fotoArchivo(e.target.files[0], url => {
+    const pv = document.getElementById('preview');
+    if(pv) pv.innerHTML = `<img src="${url}" alt="">`;
+    e.target.dataset.url = url;
+  });
+});
+
+/* ==========================================================================
+   7. FORMULARIOS — validación completa antes de guardar
+   ========================================================================== */
+document.addEventListener('submit', e => {
+  const form = e.target; e.preventDefault(); limpiarErrores(form);
+  const d = Object.fromEntries(new FormData(form).entries());
+  const req = (name, msg) => {
+    const el = form.querySelector('[name="'+name+'"]');
+    const vacio = !String(d[name]||'').trim();
+    if(vacio) marcarError(el, msg || 'Este campo es obligatorio');
+    return !vacio;
+  };
+  let ok = true;
+
+  /* --- 7.1 Login --- */
+  if(form.id === 'formLogin'){
+    const u = String(d.usuario||'').trim().toLowerCase(), c = String(d.clave||'');
+    if(!u){ marcarError(form.usuario,'Escribe tu usuario'); ok=false; }
+    if(!c){ marcarError(form.clave,'Escribe tu contraseña'); ok=false; }
+    if(!ok) return;
+    if(u === 'admin' && c === 'admin123'){
+      guardarSesion('u0'); cerrarModal(); toast('Sesión de administrador iniciada', 'ok'); render();
+    } else if(u === 'admin'){
+      marcarError(form.clave,'Contraseña incorrecta (prueba admin123)');
+    } else {
+      const est = DB.estudiantes.find(x => x.contacto.toLowerCase() === u && x.rol !== 'admin');
+      if(est){ guardarSesion(est.id); cerrarModal(); toast('Hola, ' + est.nombre, 'ok'); render(); }
+      else marcarError(form.usuario,'Usuario no encontrado. Usa admin/admin123 o una cuenta demo.');
+    }
+    return;
+  }
+
+  /* --- 7.2 Registro de estudiante --- */
+  if(form.id === 'formRegistro'){
+    ok = req('nombre','Escribe tu nombre completo');
+    ok = req('facultadId') && ok;
+    ok = req('carrera','Escribe tu carrera') && ok;
+    const sem = parseInt(d.semestre,10);
+    if(!d.semestre || isNaN(sem) || sem < 1 || sem > 12){ marcarError(form.semestre,'Semestre entre 1 y 12'); ok = false; }
+    if(!req('contacto')) ok = false;
+    else if(!validoContacto(d.contactoTipo, d.contacto)){
+      marcarError(form.contacto, d.contactoTipo === 'whatsapp'
+        ? 'Formato de WhatsApp inválido (ej. 5512345678)'
+        : 'Formato de correo inválido (ej. nombre@uni.edu)');
+      ok = false;
+    }
+    if(!ok) return toast('Revisa los campos marcados', 'error');
+
+    const nuevo = {
+      id: nuevoId('u'), nombre: d.nombre.trim(), facultadId: d.facultadId, carrera: d.carrera.trim(),
+      semestre: sem, contactoTipo: d.contactoTipo, contacto: d.contacto.trim(),
+      foto: form.foto.files[0] ? form.foto.dataset.url || '' : '', rol: 'vendedor'
+    };
+    DB.estudiantes.push(nuevo); save(); guardarSesion(nuevo.id);
+    toast('Cuenta creada. ¡Bienvenido/a, ' + nuevo.nombre + '!', 'ok'); ir('listado');
+    return;
+  }
+
+  /* --- 7.3 Producto (alta / edición) --- */
+  if(form.id === 'formProducto'){
+    ok = req('nombre','Ponle un nombre') && ok;
+    ok = req('descripcion','Escribe una descripción corta') && ok;
+    if(!soloNum(d.precio)){ marcarError(form.precio,'Debe ser un número positivo'); ok = false; }
+    if(!d.cantidad || parseInt(d.cantidad,10) < 1){ marcarError(form.cantidad,'Debe ser al menos 1'); ok = false; }
+    ok = req('categoriaId') && ok;
+    ok = req('ubicacion','Indica dónde lo vendes') && ok;
+    ok = req('horario','Indica tu horario') && ok;
+    if(!ok) return toast('Revisa los campos marcados', 'error');
+
+    const url = form.foto.files[0] ? form.foto.dataset.url : null;
+    const existente = d.id ? DB.productos.find(p => p.id === d.id) : null;
+    const datos = {
+      nombre: d.nombre.trim(), descripcion: d.descripcion.trim(), precio: parseFloat(d.precio),
+      categoriaId: d.categoriaId, cantidad: parseInt(d.cantidad,10), ubicacion: d.ubicacion.trim(),
+      horario: d.horario.trim(), estado: d.estado || 'disponible'
+    };
+    if(existente){
+      Object.assign(existente, datos);
+      if(url) existente.foto = url;
+      toast('Producto actualizado', 'ok');
+    } else {
+      DB.productos.push(Object.assign({
+        id: nuevoId('p'), estudianteId: yo().id, foto: url || '', ventas: 0, creado: Date.now()
+      }, datos));
+      toast('¡Publicado!', 'ok');
+    }
+    save(); ir('gestion');
+    return;
+  }
+
+  /* --- 7.4 Reporte de publicación --- */
+  if(form.id === 'formReporte'){
+    ok = req('motivo','Cuéntanos el motivo') && ok;
+    if(String(d.motivo||'').trim().length < 10){ marcarError(form.motivo,'Mínimo 10 caracteres'); ok = false; }
+    if(!ok) return;
+    DB.reportes.push({id: nuevoId('r'), productoId: d.productoId, motivo: d.motivo.trim(), fecha: Date.now()});
+    save(); cerrarModal(); toast('Reporte enviado. Gracias.', 'ok');
+    return;
+  }
+
+  /* --- 7.5 Administrador: alta de facultad y categoría --- */
+  if(form.id === 'formFacultad'){
+    if(!req('nombre','Escribe el nombre')) return;
+    const nombre = d.nombre.trim();
+    if(DB.facultades.some(f => f.nombre.toLowerCase() === nombre.toLowerCase())) return toast('Esa facultad ya existe','error');
+    DB.facultades.push({id: nuevoId('f'), nombre}); save(); render(); toast('Facultad agregada','ok');
+    return;
+  }
+  if(form.id === 'formCategoria'){
+    if(!req('nombre','Escribe el nombre')) return;
+    const nombre = d.nombre.trim();
+    if(DB.categorias.some(c => c.nombre.toLowerCase() === nombre.toLowerCase())) return toast('Esa categoría ya existe','error');
+    const colores = ['#f97316','#ec4899','#0ea5e9','#8b5cf6','#059669','#2563eb','#64748b','#a16207'];
+    DB.categorias.push({id: nuevoId('k'), nombre, icono: (d.icono||'📦').trim().replace(/[<>&"']/g,'') || '📦', color: colores[DB.categorias.length % colores.length]});
+    save(); render(); toast('Categoría agregada','ok');
+    return;
+  }
+});
+
+/* ==========================================================================
+   8. INICIO DE LA APLICACIÓN
+   ========================================================================== */
+DB = load();
+render();
+</script>
+</body>
+</html>

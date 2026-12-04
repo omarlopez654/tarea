@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Práctica — Contrato de actores y avance de desarrollo</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12pt; color:#111; line-height:1.45; }
+  h1 { font-size: 20pt; color:#0d6e61; margin: 18pt 0 6pt; }
+  h2 { font-size: 15pt; color:#0d6e61; margin: 16pt 0 6pt; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; color:#334155; margin: 12pt 0 4pt; page-break-after: avoid; }
+  p  { margin: 4pt 0; text-align: justify; }
+  li { margin: 2pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0 14pt; font-size: 10.5pt; }
+  th, td { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: #0d6e61; color:#fff; font-weight:600; }
+  .portada td { border: 1px solid #94a3b8; font-size: 11.5pt; padding: 7px 10px; }
+  .portada .lbl { background:#eef6f4; font-weight:600; width: 32%; }
+  .titulo { text-align:center; font-size: 17pt; font-weight:700; color:#0d6e61; margin: 10pt 0 16pt; }
+  .fig { text-align:center; margin: 10pt 0 4pt; }
+  .fig img { border: 1px solid #cbd5e1; }
+  .cap { text-align:center; font-size: 10pt; color:#475569; font-style:italic; margin: 2pt 0 14pt; }
+  .pb { page-break-before: always; }
+  .uc-box { border:1px solid #94a3b8; background:#f8fafc; padding:8px 12px; margin:8pt 0; }
+  .uc-box p { margin:2pt 0; }
+  .ok { color:#0d6e61; font-weight:700; }
+  .code { font-family: Consolas, monospace; font-size: 10.5pt; background:#f1f5f9; padding:0 3px; }
+</style>
+</head>
+<body>
+
+<p style="text-align:center"><b>INSTRUMENTO — PRÁCTICA DE EJERCICIOS</b></p>
+<table class="portada">
+  <tr><td class="lbl">Alumno</td><td>Omar Alejandro Lopez Camacho</td><td class="lbl">Fecha</td><td>17/11/2026</td></tr>
+  <tr><td class="lbl">Carrera</td><td>Ingeniería en Desarrollo y Gestión de Software</td><td class="lbl">Grupo</td><td>IDGS 102</td></tr>
+  <tr><td class="lbl">Asignatura</td><td>Extracurricular</td><td class="lbl">Unidad temática</td><td>1</td></tr>
+  <tr><td class="lbl">Profesor</td><td colspan="3">José Angel Cardona Becerra</td></tr>
+</table>
+
+<p class="titulo">Contrato de actores y avance de desarrollo<br>Software: Mercado Universitario</p>
+
+<h1>1. Descripción general del software</h1>
+<p><b>Mercado Universitario</b> es una aplicación web que permite a los estudiantes de la universidad publicar y ofertar productos y servicios entre la comunidad del campus (comida, dulces, ropa, libros, tecnología y servicios como impresión o asesorías). Cada estudiante publica sus ofertas con precio, ubicación en el campus y horario de venta, y otros usuarios pueden contactarlo por WhatsApp o correo.</p>
+<p><b>Tipo de software:</b> aplicación monolítica de página única (SPA). Al no exponer una API, la práctica se resuelve por la modalidad de <b>contrato de actores + avance de desarrollo</b> (el contrato de API queda pendiente para la fase de integración con backend, descrita en la sección 3.4).</p>
+<p><b>Tecnologías:</b> HTML5 semántico, CSS3 (diseño responsive), JavaScript ES6 sin frameworks ni librerías externas, persistencia de datos en <span class="code">localStorage</span> del navegador.</p>
+<p><b>Estructura de archivos:</b> <span class="code">index.html</span> (estructura e iconos SVG), <span class="code">styles.css</span> (estilos), <span class="code">script.js</span> (toda la lógica, 1139 líneas organizadas en 9 secciones).</p>
+
+<h1>2. Contrato de actores</h1>
+
+<h2>2.1 Identificación de actores</h2>
+<table>
+  <tr><th style="width:16%">Actor</th><th style="width:12%">Tipo</th><th style="width:36%">Descripción</th><th>Responsabilidades principales</th></tr>
+  <tr>
+    <td><b>Visitante</b></td><td>Principal</td>
+    <td>Usuario que navega la aplicación sin iniciar sesión.</td>
+    <td>Explorar y buscar productos, ver detalle, ver facultades y perfiles, crear cuenta, iniciar sesión, reportar publicaciones.</td>
+  </tr>
+  <tr>
+    <td><b>Vendedor (estudiante)</b></td><td>Principal</td>
+    <td>Usuario registrado con sesión activa y rol <span class="code">vendedor</span>. Es el dueño de sus publicaciones.</td>
+    <td>Publicar, editar y eliminar sus productos; marcar como agotado; registrar ventas; mantener su perfil de vendedor.</td>
+  </tr>
+  <tr>
+    <td><b>Administrador</b></td><td>Principal</td>
+    <td>Usuario con rol <span class="code">admin</span> (cuenta demo <span class="code">admin / admin123</span>). Representa a la autoridad de la comunidad.</td>
+    <td>Gestionar facultades y categorías, moderar publicaciones y reportes, consultar estadísticas, eliminar cualquier publicación.</td>
+  </tr>
+  <tr>
+    <td><b>Servicios de contacto externos</b></td><td>Secundario</td>
+    <td>Aplicaciones de mensajería y correo (WhatsApp, cliente de correo) usadas para la comunicación fuera del sistema.</td>
+    <td>Recibir el contacto del vendedor cuando el usuario pulsa el botón de contacto en el detalle del producto.</td>
+  </tr>
+</table>
+
+<h2>2.2 Diagrama de casos de uso</h2>
+<div class="fig"><img src="capturas/diagrama_casos.png" width="640" alt="Diagrama de casos de uso"></div>
+<p class="cap">Figura 1. Diagrama de casos de uso de Mercado Universitario.</p>
+
+<h2>2.3 Matriz de casos de uso</h2>
+<table>
+  <tr><th style="width:9%">ID</th><th style="width:30%">Caso de uso</th><th style="width:20%">Actor principal</th><th style="width:21%">Actor secundario</th><th>Prioridad</th></tr>
+  <tr><td>UC-01</td><td>Explorar y buscar productos (filtros, categoría, precio, facultad, ubicación)</td><td>Visitante</td><td>Vendedor, Administrador</td><td>Alta</td></tr>
+  <tr><td>UC-02</td><td>Ver detalle de producto</td><td>Visitante</td><td>—</td><td>Alta</td></tr>
+  <tr><td>UC-03</td><td>Ver facultades y perfiles de vendedor</td><td>Visitante</td><td>—</td><td>Media</td></tr>
+  <tr><td>UC-04</td><td>Crear cuenta de estudiante</td><td>Visitante</td><td>—</td><td>Alta</td></tr>
+  <tr><td>UC-05</td><td>Iniciar sesión</td><td>Visitante</td><td>—</td><td>Alta</td></tr>
+  <tr><td>UC-06</td><td>Reportar una publicación</td><td>Visitante</td><td>Administrador (recibe el reporte)</td><td>Media</td></tr>
+  <tr><td>UC-07</td><td>Publicar producto o servicio</td><td>Vendedor</td><td>—</td><td>Alta</td></tr>
+  <tr><td>UC-08</td><td>Editar o eliminar una publicación propia</td><td>Vendedor</td><td>Administrador (puede eliminar cualquier publicación)</td><td>Alta</td></tr>
+  <tr><td>UC-09</td><td>Marcar como agotado y registrar ventas</td><td>Vendedor</td><td>—</td><td>Media</td></tr>
+  <tr><td>UC-10</td><td>Gestionar catálogos de facultades y categorías</td><td>Administrador</td><td>—</td><td>Media</td></tr>
+  <tr><td>UC-11</td><td>Moderar reportes (descartar o eliminar publicación)</td><td>Administrador</td><td>Vendedor (publicación afectada)</td><td>Alta</td></tr>
+  <tr><td>UC-12</td><td>Ver estadísticas y publicaciones del campus</td><td>Administrador</td><td>—</td><td>Media</td></tr>
+</table>
+
+<h2>2.4 Descripción detallada de casos de uso</h2>
+
+<h3>UC-05 — Iniciar sesión</h3>
+<div class="uc-box">
+  <p><b>Actor principal:</b> Visitante · <b>Prioridad:</b> Alta</p>
+  <p><b>Precondiciones:</b> el usuario no tiene una sesión activa.</p>
+  <p><b>Postcondiciones:</b> existe una sesión activa; el menú de navegación y las acciones se habilitan según el rol obtenido.</p>
+  <p><b>Flujo principal:</b></p>
+  <p>1. El usuario pulsa «Entrar». 2. Se abre el modal de inicio de sesión. 3. Escribe usuario y contraseña. 4. El sistema valida las credenciales. 5. Se inicia la sesión y se redirige al listado de productos (o al panel de administración si el rol es admin).</p>
+  <p><b>Flujos alternativos:</b></p>
+  <p>A1. Credenciales inválidas: se marca el campo con el mensaje «Contraseña incorrecta» o «Usuario no encontrado». A2. Usuario sin cuenta: enlace «Regístrate» que abre el UC-04. A3. Credenciales demo correctas (admin/admin123 o correo/WhatsApp de un estudiante de la semilla).</p>
+  <p><b>Notas:</b> en esta fase monolítica la autenticación es demostrativa; el contrato queda definido para sustituirla por un servicio de autenticación real en la fase de API.</p>
+</div>
+
+<h3>UC-07 — Publicar producto o servicio</h3>
+<div class="uc-box">
+  <p><b>Actor principal:</b> Vendedor · <b>Prioridad:</b> Alta</p>
+  <p><b>Precondiciones:</b> sesión de estudiante activa (rol vendedor o admin).</p>
+  <p><b>Postcondiciones:</b> existe una publicación nueva con estado «disponible», ventas en 0 y fecha de creación registrada.</p>
+  <p><b>Flujo principal:</b></p>
+  <p>1. El vendedor pulsa «Publicar». 2. Se muestra el formulario (nombre, descripción, precio, cantidad, categoría, ubicación, horario y foto opcional). 3. Completa los campos y envía. 4. El sistema valida en cliente (campos obligatorios, precio &gt; 0, cantidad ≥ 1, descripción ≤ 180 caracteres). 5. Se guarda la publicación vinculada al identificador del vendedor. 6. Se muestra el aviso «¡Producto publicado!» y se redirige a «Mis productos».</p>
+  <p><b>Flujos alternativos:</b></p>
+  <p>A1. Campos inválidos: se resalta cada campo con error y no se guarda. A2. Sin sesión: se abre el modal de inicio de sesión (UC-05). A3. Con foto: la imagen se recorta a 480 px y se almacena en base64 para no agotar la capacidad de localStorage.</p>
+</div>
+
+<h3>UC-11 — Moderar reportes</h3>
+<div class="uc-box">
+  <p><b>Actor principal:</b> Administrador · <b>Prioridad:</b> Alta</p>
+  <p><b>Precondiciones:</b> sesión de administrador activa; existe al menos un reporte generado por UC-06.</p>
+  <p><b>Postcondiciones:</b> el reporte se descarta o la publicación reportada (y sus reportes asociados) queda eliminada del catálogo.</p>
+  <p><b>Flujo principal:</b></p>
+  <p>1. El administrador abre «Administración» → pestaña «Reportes». 2. El sistema lista cada reporte con producto, vendedor, motivo y fecha. 3. El administrador decide: a) «Descartar» → se elimina únicamente el reporte; b) «Eliminar publicación» → confirma en diálogo y se borra el producto junto con sus reportes.</p>
+  <p><b>Flujos alternativos:</b></p>
+  <p>A1. Reporte huérfano (la publicación ya fue eliminada): solo se ofrece «Descartar». A2. Sin reportes pendientes: se muestra el estado vacío «No hay reportes pendientes».</p>
+</div>
+
+<h2>2.5 Reglas de negocio</h2>
+<table>
+  <tr><th style="width:9%">ID</th><th>Regla</th></tr>
+  <tr><td>RB-01</td><td>El sistema distingue tres roles: visitante (sin sesión), vendedor (estudiante con sesión) y administrador. Cada rol habilita un menú y un conjunto distinto de acciones (ver matriz 2.7).</td></tr>
+  <tr><td>RB-02</td><td>Solo el dueño de una publicación o el administrador pueden editarla, eliminarla, marcarla como agotada o registrarle ventas.</td></tr>
+  <tr><td>RB-03</td><td>Al registrar una venta: <span class="code">ventas</span> incrementa en 1 y <span class="code">cantidad</span> decrementa en 1; si la cantidad llega a 0, el estado pasa automáticamente a «agotado».</td></tr>
+  <tr><td>RB-04</td><td>No se puede eliminar una facultad que tiene estudiantes asociados, ni una categoría que tiene productos asociados (integridad referencial).</td></tr>
+  <tr><td>RB-05</td><td>Todo usuario autenticado o no puede reportar una publicación; el motivo debe tener al menos 10 caracteres. Los reportes solo los ve el administrador.</td></tr>
+  <tr><td>RB-06</td><td>Registro de estudiante: nombre, facultad y carrera obligatorios; semestre entre 1 y 12; contacto con formato de correo o WhatsApp válido.</td></tr>
+  <tr><td>RB-07</td><td>Las publicaciones pertenecen a un estudiante (clave foránea <span class="code">estudianteId</span>), se clasifican en una categoría (<span class="code">categoriaId</span>) y nacen en la facultad de su dueño.</td></tr>
+  <tr><td>RB-08</td><td>Un producto no puede publicarse sin precio positivo, cantidad mínima 1, ubicación en el campus y horario de venta.</td></tr>
+  <tr><td>RB-09</td><td>El administrador puede eliminar cualquier publicación, pero la edición de contenido ajeno no está habilitada (solo borrado por moderación).</td></tr>
+  <tr><td>RB-10</td><td>Los datos persisten en el navegador (<span class="code">localStorage</span>) con una semilla inicial de demostración; ante datos corruptos se regenera la semilla.</td></tr>
+</table>
+
+<h2>2.6 Modelo de datos</h2>
+<div class="fig"><img src="capturas/diagrama_modelo.png" width="640" alt="Diagrama de modelo de datos"></div>
+<p class="cap">Figura 2. Diagrama de clases / entidades con claves primarias y foráneas.</p>
+<table>
+  <tr><th style="width:16%">Entidad</th><th style="width:10%">Clave</th><th style="width:30%">Atributos principales</th><th>Relaciones</th></tr>
+  <tr><td>Facultad</td><td><b>id</b></td><td>nombre</td><td>1 — * Estudiante</td></tr>
+  <tr><td>Estudiante</td><td><b>id</b></td><td>nombre, facultadId (FK), carrera, semestre, contactoTipo, contacto, foto, rol</td><td>* — 1 Facultad; 1 — * Producto</td></tr>
+  <tr><td>Categoría</td><td><b>id</b></td><td>nombre, icono, color</td><td>1 — * Producto</td></tr>
+  <tr><td>Producto</td><td><b>id</b></td><td>estudianteId (FK), nombre, descripcion, precio, categoriaId (FK), cantidad, ubicacion, horario, foto, ventas, estado, creado</td><td>* — 1 Estudiante; * — 1 Categoría; 1 — * Reporte</td></tr>
+  <tr><td>Reporte</td><td><b>id</b></td><td>productoId (FK), motivo, fecha</td><td>* — 1 Producto</td></tr>
+</table>
+
+<h2>2.7 Matriz de permisos</h2>
+<table>
+  <tr><th style="width:44%">Operación</th><th style="width:18%">Visitante</th><th style="width:19%">Vendedor</th><th>Administrador</th></tr>
+  <tr><td>Explorar, buscar y ver detalle de productos (UC-01, UC-02)</td><td class="ok">Sí</td><td class="ok">Sí</td><td class="ok">Sí</td></tr>
+  <tr><td>Ver facultades y perfiles de vendedor (UC-03)</td><td class="ok">Sí</td><td class="ok">Sí</td><td class="ok">Sí</td></tr>
+  <tr><td>Crear cuenta e iniciar sesión (UC-04, UC-05)</td><td class="ok">Sí</td><td>No (ya autenticado)</td><td>No (ya autenticado)</td></tr>
+  <tr><td>Reportar una publicación (UC-06)</td><td class="ok">Sí</td><td class="ok">Sí</td><td class="ok">Sí</td></tr>
+  <tr><td>Publicar producto (UC-07)</td><td>No</td><td class="ok">Sí</td><td class="ok">Sí</td></tr>
+  <tr><td>Editar / eliminar publicación propia (UC-08)</td><td>No</td><td class="ok">Sí</td><td class="ok">Sí</td></tr>
+  <tr><td>Eliminar publicación ajena</td><td>No</td><td>No</td><td class="ok">Sí</td></tr>
+  <tr><td>Agotar producto y registrar ventas (UC-09)</td><td>No</td><td class="ok">Sí (solo la suya)</td><td class="ok">Sí</td></tr>
+  <tr><td>Gestionar facultades y categorías (UC-10)</td><td>No</td><td>No</td><td class="ok">Sí</td></tr>
+  <tr><td>Moderar reportes (UC-11)</td><td>No</td><td>No</td><td class="ok">Sí</td></tr>
+  <tr><td>Ver estadísticas y publicaciones globales (UC-12)</td><td>No</td><td>No</td><td class="ok">Sí</td></tr>
+</table>
+
+<div class="pb"></div>
+<h1>3. Avance de desarrollo</h1>
+
+<h2>3.1 Arquitectura</h2>
+<p>El sistema es un monolito de tres archivos con separación por capas dentro de <span class="code">script.js</span>:</p>
+<table>
+  <tr><th style="width:22%">Capa</th><th style="width:30%">Archivo / sección</th><th>Responsabilidad</th></tr>
+  <tr><td>Presentación</td><td><span class="code">index.html</span> + <span class="code">styles.css</span></td><td>Estructura, sprite de iconos SVG inline, diseño responsive (móvil y escritorio), estados visuales y accesibilidad (aria, foco, teclado).</td></tr>
+  <tr><td>Lógica de vistas</td><td>Secciones 5–7 de <span class="code">script.js</span></td><td>Estado de navegación, render de vistas con plantillas literales, modales y un único listener con delegación de eventos por atributo <span class="code">data-act</span>.</td></tr>
+  <tr><td>Lógica de negocio</td><td>Secciones 3, 4 y 8</td><td>Sesión y roles, utilidades de validación, formularios con validación antes de guardar, reglas RB-01…RB-10.</td></tr>
+  <tr><td>Acceso a datos</td><td>Sección 2 (<span class="code">load / save / guardarSesion</span>)</td><td>Única capa que toca <span class="code">localStorage</span>. Semilla de datos de demostración. Según el comentario del propio archivo, para conectar una base de datos real sólo hay que reemplazar esta capa por llamadas <span class="code">fetch()</span> a una API.</td></tr>
+</table>
+
+<h2>3.2 Funcionalidades implementadas</h2>
+<table>
+  <tr><th style="width:34%">Módulo</th><th style="width:10%">Estado</th><th>Descripción</th></tr>
+  <tr><td>Listado con búsqueda y filtros</td><td class="ok">Completo</td><td>Búsqueda en vivo, filtros por categoría, facultad, carrera, ubicación, rango de precio, orden y limpieza de filtros.</td></tr>
+  <tr><td>Detalle de producto</td><td class="ok">Completo</td><td>Modal con foto, precio, stock, ventas, horario, vendedor y contacto directo por WhatsApp o correo.</td></tr>
+  <tr><td>Registro de estudiantes</td><td class="ok">Completo</td><td>Formulario con validación (semestre 1–12, formato de contacto), foto con recorte automático y inicio de sesión automático al registrarse.</td></tr>
+  <tr><td>Sesión y roles</td><td class="ok">Completo</td><td>Login demo (admin/admin123 o contacto del estudiante), menú y acciones filtradas por rol, cierre de sesión.</td></tr>
+  <tr><td>CRUD de productos</td><td class="ok">Completo</td><td>Alta, edición, borrado con confirmación y restricción de permiso por propiedad (RB-02).</td></tr>
+  <tr><td>Gestión «Mis productos»</td><td class="ok">Completo</td><td>Marcar agotado/disponible, registrar venta (+1 con descuento de stock y agotamiento automático).</td></tr>
+  <tr><td>Facultades y perfiles</td><td class="ok">Completo</td><td>Vista por facultad con estadísticas y listado de vendedores; perfil público del vendedor con sus publicaciones.</td></tr>
+  <tr><td>Reportes de publicaciones</td><td class="ok">Completo</td><td>Cualquier usuario reporta con motivo mínimo de 10 caracteres; el reporte queda en cola para el administrador.</td></tr>
+  <tr><td>Panel de administración</td><td class="ok">Completo</td><td>Cinco pestañas: estadísticas (KPIs y gráficas de barras), publicaciones, reportes, alta/baja de facultades y de categorías con reglas de integridad.</td></tr>
+  <tr><td>Persistencia</td><td class="ok">Completo</td><td>localStorage con semilla de 9 estudiantes, 15 productos, 5 facultades y 8 categorías; recuperación ante datos corruptos.</td></tr>
+  <tr><td>Responsive y accesibilidad</td><td class="ok">Completo</td><td>Menú móvil, tarjetas navegables con teclado (Enter/Espacio), Escape cierra modales, etiquetas aria.</td></tr>
+</table>
+
+<h2>3.3 Capturas de funcionamiento</h2>
+
+<div class="fig"><img src="capturas/01-listado.png" width="640" alt="Listado principal"></div>
+<p class="cap">Captura 1. Listado principal con buscador, filtros por categoría y panel de filtros avanzados (15 productos de la semilla).</p>
+
+<div class="fig"><img src="capturas/02-detalle.png" width="640" alt="Detalle de producto"></div>
+<p class="cap">Captura 2. Detalle de producto (UC-02): precio, stock, ventas, horario, vendedor y contacto por WhatsApp, con acciones de reportar o ver perfil.</p>
+
+<div class="fig"><img src="capturas/03-login.png" width="640" alt="Inicio de sesión"></div>
+<p class="cap">Captura 3. Modal de inicio de sesión (UC-05) con credenciales demo del administrador y cuentas de estudiante sin contraseña.</p>
+
+<div class="fig"><img src="capturas/04-gestion.png" width="640" alt="Mis productos"></div>
+<p class="cap">Captura 4. «Mis productos» como vendedor (UC-08, UC-09): editar, agotar, registrar venta y eliminar cada publicación propia.</p>
+
+<div class="fig"><img src="capturas/05-publicar.png" width="640" alt="Publicar producto"></div>
+<p class="cap">Captura 5. Formulario de publicación (UC-07) con campos obligatorios, categoría, estado y vista previa de foto.</p>
+
+<div class="fig"><img src="capturas/06-admin.png" width="640" alt="Panel de administración"></div>
+<p class="cap">Captura 6. Panel de administración (UC-12): KPIs, productos por facultad y por categoría, productos agotados y reportes abiertos.</p>
+
+<div class="fig"><img src="capturas/07-reportes.png" width="640" alt="Moderación de reportes"></div>
+<p class="cap">Captura 7. Moderación de reportes (UC-11): reporte pendiente con motivo y acciones «Eliminar publicación» y «Descartar».</p>
+
+<h2>3.4 Siguientes pasos (fase de API)</h2>
+<p>El monolito cumple el alcance de esta práctica (contrato de actores + avance demostrado con capturas). La siguiente fase, cuando el software requiera API, consiste en:</p>
+<ol>
+  <li>Definir el <b>contrato de API</b> (endpoints REST de autenticación, productos, facultades, categorías y reportes con sus códigos de éxito y error).</li>
+  <li>Sustituir la capa 2 de <span class="code">script.js</span> (<span class="code">load / save / guardarSesion</span>) por llamadas <span class="code">fetch()</span> a esa API, sin modificar el resto de la lógica.</li>
+  <li>Implementar el backend y validar los endpoints en Bruno con sus capturas de éxito y error.</li>
+</ol>
+
+<h1>4. Conclusiones</h1>
+<p>Se entregó el <b>contrato de actores</b> completo del software Mercado Universitario: identificación de actores, diagrama de casos de uso, matriz de 12 casos de uso, descripción detallada de los casos críticos, reglas de negocio, modelo de datos y matriz de permisos, cumpliendo la modalidad que corresponde a un software monolítico sin API.</p>
+<p>El <b>avance de desarrollo</b> está demostrado: las 11 funcionalidades de la sección 3.2 están implementadas y operativas, evidenciadas con 7 capturas de las vistas principales (listado, detalle, sesión, gestión de vendedor, publicación, panel de administración y moderación de reportes).</p>
+<p>La arquitectura por capas del proyecto deja aislado el acceso a datos, de modo que la migración futura a una API es un reemplazo puntual de una sola capa, como indica el propio comentario del código fuente.</p>
+
+</body>
+</html>

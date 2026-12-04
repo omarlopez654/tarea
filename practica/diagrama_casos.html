@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { margin:0; background:#fff; }
+  svg { display:block; }
+  .actor-label { font:600 17px 'Segoe UI',sans-serif; fill:#111; text-anchor:middle; }
+  .uc { font:15px 'Segoe UI',sans-serif; fill:#111; text-anchor:middle; }
+  .uc-id { font:700 13px 'Segoe UI',sans-serif; fill:#0d6e61; text-anchor:middle; }
+  .sys-label { font:700 18px 'Segoe UI',sans-serif; fill:#334155; text-anchor:middle; }
+  .line { stroke:#334155; stroke-width:1.6; }
+  .stick { stroke:#111; stroke-width:3; fill:none; stroke-linecap:round; }
+  .head { fill:#111; }
+  .ell { fill:#e8f6f3; stroke:#0d6e61; stroke-width:2; }
+  .boundary { fill:none; stroke:#64748b; stroke-width:2; stroke-dasharray:8 5; }
+</style>
+</head>
+<body>
+<svg width="1400" height="1060" viewBox="0 0 1400 1060" xmlns="http://www.w3.org/2000/svg">
+  <!-- sistema -->
+  <rect class="boundary" x="270" y="50" width="940" height="820" rx="10"/>
+  <text class="sys-label" x="740" y="82">Sistema: Mercado Universitario</text>
+
+  <!-- lineas actores -> casos (dibujadas primero, ellipses encima) -->
+  <!-- Visitante (izq arriba) -->
+  <line class="line" x1="175" y1="300" x2="440" y2="170"/>
+  <line class="line" x1="175" y1="305" x2="440" y2="290"/>
+  <line class="line" x1="175" y1="315" x2="440" y2="410"/>
+  <line class="line" x1="175" y1="330" x2="440" y2="530"/>
+  <line class="line" x1="175" y1="345" x2="440" y2="650"/>
+  <line class="line" x1="175" y1="360" x2="440" y2="770"/>
+  <!-- Vendedor (abajo centro) -->
+  <line class="line" x1="700" y1="905" x2="770" y2="690"/>
+  <line class="line" x1="690" y1="905" x2="770" y2="490"/>
+  <line class="line" x1="680" y1="905" x2="770" y2="290"/>
+  <line class="line" x1="715" y1="900" x2="455" y2="810"/>
+  <!-- Administrador (der) -->
+  <line class="line" x1="1300" y1="310" x2="1050" y2="290"/>
+  <line class="line" x1="1300" y1="315" x2="1050" y2="490"/>
+  <line class="line" x1="1300" y1="325" x2="1050" y2="690"/>
+
+  <!-- columna 1: casos de exploracion / acceso -->
+  <ellipse class="ell" cx="440" cy="170" rx="125" ry="36"/>
+  <text class="uc" x="440" y="166">Explorar y buscar</text>
+  <text class="uc" x="440" y="184">productos</text>
+  <text class="uc-id" x="440" y="140">UC-01</text>
+
+  <ellipse class="ell" cx="440" cy="290" rx="125" ry="36"/>
+  <text class="uc" x="440" y="295">Ver detalle de producto</text>
+  <text class="uc-id" x="440" y="260">UC-02</text>
+
+  <ellipse class="ell" cx="440" cy="410" rx="125" ry="36"/>
+  <text class="uc" x="440" y="415">Ver facultades y perfiles</text>
+  <text class="uc-id" x="440" y="380">UC-03</text>
+
+  <ellipse class="ell" cx="440" cy="530" rx="125" ry="36"/>
+  <text class="uc" x="440" y="535">Crear cuenta</text>
+  <text class="uc-id" x="440" y="500">UC-04</text>
+
+  <ellipse class="ell" cx="440" cy="650" rx="125" ry="36"/>
+  <text class="uc" x="440" y="655">Iniciar sesión</text>
+  <text class="uc-id" x="440" y="620">UC-05</text>
+
+  <ellipse class="ell" cx="440" cy="770" rx="125" ry="36"/>
+  <text class="uc" x="440" y="775">Reportar publicación</text>
+  <text class="uc-id" x="440" y="740">UC-06</text>
+
+  <!-- columna 2: casos del vendedor -->
+  <ellipse class="ell" cx="770" cy="290" rx="125" ry="36"/>
+  <text class="uc" x="770" y="295">Publicar producto</text>
+  <text class="uc-id" x="770" y="260">UC-07</text>
+
+  <ellipse class="ell" cx="770" cy="490" rx="125" ry="36"/>
+  <text class="uc" x="770" y="486">Editar / eliminar</text>
+  <text class="uc" x="770" y="504">su producto</text>
+  <text class="uc-id" x="770" y="460">UC-08</text>
+
+  <ellipse class="ell" cx="770" cy="690" rx="125" ry="36"/>
+  <text class="uc" x="770" y="686">Agotar y registrar</text>
+  <text class="uc" x="770" y="704">ventas</text>
+  <text class="uc-id" x="770" y="660">UC-09</text>
+
+  <!-- columna 3: casos del administrador -->
+  <ellipse class="ell" cx="1050" cy="290" rx="125" ry="36"/>
+  <text class="uc" x="1050" y="286">Gestionar facultades</text>
+  <text class="uc" x="1050" y="304">y categorías</text>
+  <text class="uc-id" x="1050" y="260">UC-10</text>
+
+  <ellipse class="ell" cx="1050" cy="490" rx="125" ry="36"/>
+  <text class="uc" x="1050" y="495">Moderar reportes</text>
+  <text class="uc-id" x="1050" y="460">UC-11</text>
+
+  <ellipse class="ell" cx="1050" cy="690" rx="125" ry="36"/>
+  <text class="uc" x="1050" y="686">Ver estadísticas y</text>
+  <text class="uc" x="1050" y="704">publicaciones</text>
+  <text class="uc-id" x="1050" y="660">UC-12</text>
+
+  <!-- actores -->
+  <!-- Visitante -->
+  <circle class="head" cx="140" cy="265" r="15"/>
+  <path class="stick" d="M140 280 L140 325 M115 295 L165 295 M140 325 L118 365 M140 325 L162 365"/>
+  <text class="actor-label" x="140" y="395">Visitante</text>
+  <!-- Vendedor -->
+  <circle class="head" cx="700" cy="945" r="15"/>
+  <path class="stick" d="M700 960 L700 1000 M675 972 L725 972 M700 1000 L678 1038 M700 1000 L722 1038"/>
+  <text class="actor-label" x="700" y="1058">Vendedor (estudiante)</text>
+  <!-- Administrador -->
+  <circle class="head" cx="1300" cy="270" r="15"/>
+  <path class="stick" d="M1300 285 L1300 330 M1275 300 L1325 300 M1300 330 L1278 370 M1300 330 L1322 370"/>
+  <text class="actor-label" x="1300" y="400">Administrador</text>
+</svg>
+</body>
+</html>

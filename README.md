@@ -23,8 +23,8 @@ La carpeta `practica/` contiene materiales y vistas de práctica del proyecto. `
 
 ## Despliegue en GitHub Pages
 
-El workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publica el contenido estático del repositorio cuando hay un push a `main`.
+GitHub Pages puede publicar directamente los archivos estáticos desde la rama principal; no se necesita un workflow de compilación.
 
-1. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente de despliegue.
-2. Espera a que termine el workflow **Deploy GitHub Pages** en la pestaña **Actions**.
-3. La URL del sitio será `https://omarlopez654.github.io/tarea/` cuando el repositorio `omarlopez654/tarea` exista y Pages esté habilitado.
+1. En GitHub, abre **Settings → Pages** y selecciona **Deploy from a branch** como fuente.
+2. Selecciona la rama `main` y la carpeta `/(root)`, y guarda.
+3. Espera a que GitHub Pages publique el sitio. La URL será `https://omarlopez654.github.io/tarea/`.
